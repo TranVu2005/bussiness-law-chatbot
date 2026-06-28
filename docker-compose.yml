@@ -1,0 +1,60 @@
+# R2AI Legal Chatbot — full stack: Qdrant + Ollama (GPU) + FastAPI app.
+# Yêu cầu host: Docker + NVIDIA Container Toolkit (cho --gpus của ollama).
+#
+# Lần đầu:
+#   1) docker compose up -d qdrant ollama
+#   2) docker compose run --rm app python scripts/11_migrate_to_qdrant.py   # nạp Qdrant 1 lần
+#   3) docker compose up -d app
+#   -> http://localhost:8000
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "ollama serve & sleep 6 &&
+       ollama pull ${GENERATOR_MODEL:-qwen2.5:7b} &&
+       ollama pull ${SELECTOR_MODEL:-qwen2.5:7b} &&
+       wait"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Ghi đè để trỏ tới service trong mạng compose
+      RETRIEVER: qdrant
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_HOST: http://ollama:11434
+    volumes:
+      - ./data:/app/data           # embedding_config.json + bm25_vocab.json (+ faiss/bm25/corpus khi migrate)
+      - ./corpus:/app/corpus       # cần khi chạy migrate
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      - qdrant
+      - ollama
+
+volumes:
+  qdrant_storage:
+  ollama_models:
+  hf_cache:

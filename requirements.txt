@@ -1,0 +1,25 @@
+# Core retrieval
+rank-bm25
+faiss-cpu
+sentence-transformers
+transformers
+torch
+numpy
+
+# Vietnamese NLP
+underthesea
+
+# LLM interface
+ollama
+
+# Vector DB (production) — cần >=1.10 cho Query API (prefetch + FusionQuery RRF)
+qdrant-client>=1.10
+
+# Serving layer
+fastapi
+uvicorn[standard]
+pydantic-settings
+slowapi
+
+# Utilities
+tqdm

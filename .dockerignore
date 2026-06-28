@@ -1,0 +1,16 @@
+.git
+**/__pycache__
+*.pyc
+# Dữ liệu lớn — mount qua volume lúc chạy, không nhồi vào image
+data/
+corpus/
+datasets/
+outputs/
+logs/
+notebooks/
+results.json*
+*.zip
+*.pdf
+*.npy
+*.ckpt
+.env

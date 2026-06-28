@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Data (indexes - build bằng script)
+data/bm25.pkl
+data/faiss.index
+data/embeddings.npy
+
+# Outputs / submissions
+outputs/
+results.json
+submission.zip
+
+# Logs
+logs/
+*.log
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Corpus raw (quá lớn)
+corpus/raw/
+
+# Data lớn — chia sẻ qua link Drive (xem docs/DATA.md), không commit
+corpus/corpus/*.jsonl
+corpus/corpus/*.json
+datasets/*.json
+r2ai-data-bundle.zip
+
+# Môi trường / local / tài liệu nguồn
+.venv/
+.env
+.claude/
+*.pdf
+
+# IDE
+.vscode/
+.idea/
