@@ -1,9 +1,6 @@
 """
 Cổng KIỂM TRA corpus_final.jsonl SAU `01_parse_html_corpus.py`, TRƯỚC `08_build_index.py`.
 
-Vì sao: build index (08) đắt (encode trên GPU ~30-90'), đừng build rồi mới phát hiện
-doc_name cụt / doc_code sai định dạng. Script này PASS/FAIL nhanh để chặn lỗi sớm.
-
 Kiểm tra:
   1. doc_name — % bắt đầu bằng loại VB hợp lệ (Luật/Bộ luật/Pháp lệnh/Nghị định/
      Thông tư/Nghị quyết...). FAIL nếu tỉ lệ tên cụt vượt ngưỡng -> dừng, sửa loader.

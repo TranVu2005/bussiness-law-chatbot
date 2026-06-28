@@ -3,9 +3,6 @@ Nạp văn bản pháp luật từ HF dataset `th1nhng0/vietnamese-legal-documen
 LỌC THEO HIỆU LỰC, rồi ghi ra corpus/raw/html + corpus/raw/metadata để
 `scripts/01_parse_html_corpus.py` chunk thành corpus_final.jsonl.
 
-Vì sao: corpus cũ chỉ 266 VB (thiếu phủ → recall ~0.30). Dataset này có
-153k VB kèm trường `tinh_trang_hieu_luc` → mở rộng phủ MÀ vẫn đảm bảo còn hiệu lực.
-
 Cấu trúc dataset (đã kiểm chứng bằng scripts/inspect_hf_schema.py):
   config `metadata` (153.420): id, so_ky_hieu, title, loai_van_ban, linh_vuc,
                                ngay_ban_hanh, ngay_co_hieu_luc, tinh_trang_hieu_luc, ...
