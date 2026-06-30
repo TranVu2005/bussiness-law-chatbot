@@ -157,6 +157,7 @@ Nội dung & cấu trúc dữ liệu: xem [docs/DATA.md](docs/DATA.md).
 
 ## 6. Cài đặt & chạy lại từ đầu
 
+### Cài thư mục dự án qua file nộp hoặc clone từ github: https://github.com/TranVu2005/bussiness-law-chatbot
 ### Bước chung: cài phụ thuộc + model
 
 ```bash

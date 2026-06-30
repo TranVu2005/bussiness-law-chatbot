@@ -44,7 +44,7 @@ try:
         selector_cap: int = Field(8, validation_alias="SELECTOR_CAP")
 
         # --- Guardrails ---
-        offtopic_threshold: float = Field(0.30, validation_alias="OFFTOPIC_THRESHOLD")
+        offtopic_threshold: float = Field(0.05, validation_alias="OFFTOPIC_THRESHOLD")
         guardrails_enabled: bool = Field(True, validation_alias="GUARDRAILS_ENABLED")
 
         # --- API ---
@@ -78,7 +78,7 @@ except ImportError:  # pragma: no cover - fallback khi chưa cài pydantic-setti
             self.rerank_top_k = int(g("RERANK_TOP_K", "20"))
             self.selector_floor = int(g("SELECTOR_FLOOR", "3"))
             self.selector_cap = int(g("SELECTOR_CAP", "8"))
-            self.offtopic_threshold = float(g("OFFTOPIC_THRESHOLD", "0.30"))
+            self.offtopic_threshold = float(g("OFFTOPIC_THRESHOLD", "0.05"))
             self.guardrails_enabled = g("GUARDRAILS_ENABLED", "true").lower() == "true"
             self.rate_limit = g("RATE_LIMIT", "20/minute")
             self.cors_origins = g("CORS_ORIGINS", "*")

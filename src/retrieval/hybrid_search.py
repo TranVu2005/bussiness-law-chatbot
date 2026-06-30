@@ -14,7 +14,6 @@ LEGAL_SYNONYMS = {
     "tiền lương": "tiền công",
 }
 
-
 class HybridRetriever:
     def __init__(self):
         print("Loading BM25...")
